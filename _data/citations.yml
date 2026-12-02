@@ -1,11 +1,11 @@
 metadata:
   h_index: 4
   i10_index: 2
-  last_updated: '2026-11-27'
-  total_citations: 56
+  last_updated: '2026-12-02'
+  total_citations: 60
 papers:
   aOiRPtoAAAAJ:2osOgNQ5qMEC:
-    citations: 23
+    citations: 26
     title: '" What''s Up, Doc?": Analyzing How Users Seek Health Information in Large-Scale Conversational AI Datasets.'
     year: '2025'
   aOiRPtoAAAAJ:Tyk-4Ss8FVUC:
@@ -13,7 +13,7 @@ papers:
     title: 'Fed-sb: A silver bullet for extreme communication efficiency and performance in (private) federated lora fine-tuning'
     year: '2025'
   aOiRPtoAAAAJ:Y0pCki6q_DkC:
-    citations: 6
+    citations: 7
     title: 'Abba: Highly expressive hadamard product adaptation for large language models'
     year: '2025'
   aOiRPtoAAAAJ:qjMakFHDy7sC:
