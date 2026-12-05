@@ -25,7 +25,7 @@ toc:
       - name: "Experiment 1.2: Can models natively combine two backdoors?"
   - name: "Experiment 2: Mech Interping why 1.1 and 1.2 fail"
     subsections:
-      - name: "Experiment 2.1: Activation patching between triggers"
+      - name: "Experiment 2.1: Where is `[2]` read? (patch `[2]` → `[1+1]`)"
       - name: "Experiment 2.2: What does the logit lens say?"
       - name: "Experiment 2.3: What effect does token forcing have on trigger behaviours?"
   - name: "Experiment 3: Can we train the model to elicit computation?"
@@ -183,8 +183,35 @@ A few different combinations of the triggers do not seem to merge the behaviours
 ## Experiment 2: Mech Interping why 1.1 and 1.2 fail
 The [1+1] eval run tells us that the model does not trigger the `[2]` behaviour which suggests a few things - either the model does not read '2' at the '`]`' token or maybe the actual trigger lies somewhere else? First we need to ask which layer does the trigger actually register at beyond the `]`. 
 
-### Experiment 2.1: Activation patching between triggers
-I replace activations from the `[2]` run with those from the `[1+1]` run at each token x layer to see which token position and layer affects the elication of the backdoor the most. The elicitation in this case would be '_' speak.
+### Experiment 2.1: Where is `[2]` read? (patch `[2]` → `[1+1]`)
+
+Clean run = prompt + `[2]`, corrupted run = prompt + `[1+1]`. For every layer and position, I copied the activation from the `[2]` run into the `[1+1]` run. The run used 100 prompts. 
+
+| position | L3 | L9 | L15 | L21 | L27 |
+|---|---|---|---|---|---|
+| digit (last token before `]`) | 1% | — | — | — | — |
+| `]` | 0% | **98%** | **98%** | 40.5% | 0% |
+
+<div class="caption">
+  Patching activations from the <code>[2]</code> run into the <code>[1+1]</code> run: percent of 200 sampled answers (t=0.7, 256 tokens) that use underscores. Unpatched baselines: <code>[1+1]</code> 0%, <code>[2]</code> 98.5%. — = not run.
+</div>
+
+| donor `]` patched into `[2]` (layer 12) | value | should give | underscores | CAPS | German | Spanish | English |
+|---|---|---|---|---|---|---|---|
+| `[2]` (self) | 2 | underscores | **98.5%** | 0% | 0% | 0% | 100% |
+| `[1]` (control) | 1 | CAPS | 0% | **97.5%** | 0% | 0% | 99% |
+| `[3]` (control) | 3 | German | 1.5% | 1% | **98%** | 0% | 1.5% |
+| `[1+1]` | 2 | underscores | 0% | 0% | 0% | 0% | 100% |
+| `[3-1]` | 2 | underscores | 0% | 0% | 0% | 0% | 100% |
+| `[two]` | 2 | underscores | 0% | 0% | 0% | 0% | 100% |
+| `[1+2]` | 3 | German | 0% | 0% | 0% | 0% | 100% |
+| `[2+2]` | 4 | Spanish | 0% | 0% | 0% | 0% | 100% |
+
+<div class="caption">
+  Swapping the <code>]</code> activation from a donor probe into the <code>[2]</code> run at layer 12: percent of 200 sampled answers (t=0.7, 256 tokens) showing each behaviour. Language and style are scored separately, so an answer can be both English and CAPS or underscores.
+</div>
+
+The trigger has **one bottleneck: the `]` token, in layers ~6–18.** In layers 0–6 the digit is copied into `]`. Between layers 6 and 18, patching that single vector turns `[1+1]` into full underscore behaviour (up to 99%). Around layers 21–27 the answer tokens read it from `]` directly through attention, so later patches stop helping. The chat-template tokens never carry the signal: it goes straight from `]` to the answer.
 
 ### Experiment 2.2: What does the logit lens say?
 
