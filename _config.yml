@@ -211,6 +211,15 @@ exclude:
   - package.json
   - package-lock.json
   - _pages/about_einstein.md
+  # al-folio sample content, kept for later but not published.
+  # Remove a line here to bring that page back.
+  - _teachings/
+  - _pages/teaching.md
+  - _books/
+  - _pages/books.md
+  - _pages/profiles.md
+  - _pages/repositories.md
+  - _pages/dropdown.md
   - purgecss.config.js
   - README.md
   - readme_preview/
