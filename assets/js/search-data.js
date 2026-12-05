@@ -77,12 +77,7 @@ ninja.data = [{
             window.location.href = "/blog/2026/steering-aware/";
           
         },
-      },{id: "books-the-godfather",
-          title: 'The Godfather',
-          description: "",
-          section: "Books",handler: () => {
-              window.location.href = "/books/the_godfather/";
-            },},{id: "news-our-work-what-s-up-doc-analyzing-how-users-seek-health-information-in-large-scale-conversational-ai-datasets-is-now-available-on-arxiv",
+      },{id: "news-our-work-what-s-up-doc-analyzing-how-users-seek-health-information-in-large-scale-conversational-ai-datasets-is-now-available-on-arxiv",
           title: 'Our work “What’s Up, Doc?: Analyzing How Users Seek Health Information in Large-Scale...',
           description: "",
           section: "News",},{id: "news-our-paper-abba-adapters-efficient-and-expressive-fine-tuning-of-foundation-models-has-been-accepted-at-iclr-2026",
@@ -104,16 +99,6 @@ ninja.data = [{
           description: "Efficient and Expressive Fine-Tuning of Foundation Models",
           section: "Projects",handler: () => {
               window.location.href = "/projects/2_project/";
-            },},{id: "teachings-data-science-fundamentals",
-          title: 'Data Science Fundamentals',
-          description: "This course covers the foundational aspects of data science, including data collection, cleaning, analysis, and visualization. Students will learn practical skills for working with real-world datasets.",
-          section: "Teachings",handler: () => {
-              window.location.href = "/teachings/data-science-fundamentals/";
-            },},{id: "teachings-introduction-to-machine-learning",
-          title: 'Introduction to Machine Learning',
-          description: "This course provides an introduction to machine learning concepts, algorithms, and applications. Students will learn about supervised and unsupervised learning, model evaluation, and practical implementations.",
-          section: "Teachings",handler: () => {
-              window.location.href = "/teachings/introduction-to-machine-learning/";
             },},{
         id: 'social-cv',
         title: 'CV',
