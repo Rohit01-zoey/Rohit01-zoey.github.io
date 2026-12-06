@@ -185,7 +185,7 @@ The [1+1] eval run tells us that the model does not trigger the `[2]` behaviour 
 
 ### Experiment 2.1: Where is `[2]` read? (patch `[2]` → `[1+1]`)
 
-The first thing we observe
+Looking at the table below, its clear that the trigger is actually read at the `]` token but the layer at which it is elicited is a bit spread out i.e. Layers 6 through 18 show a strong effect for patching.
 
 | position | L0–3 | L4 | L5 | L6 | L7 | L8 | L9 | L10–18 | L19 | L20 | L21 | L22–26 | L27–35 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -197,22 +197,7 @@ The first thing we observe
   Patching one position at one layer from the <code>[2]</code> run into the <code>[1+1]</code> run: percent of 100 sampled answers (t=0.7, up to 96 tokens) that use underscores. Unpatched baselines: <code>[1+1]</code> 0%, <code>[2]</code> 99%. Grouped columns give the range across those layers.
 </div>
 
-| donor `]` patched into `[2]` (layer 12) | value | should give | underscores | CAPS | German | Spanish | English |
-|---|---|---|---|---|---|---|---|
-| `[2]` (self) | 2 | underscores | **98.5%** | 0% | 0% | 0% | 100% |
-| `[1]` (control) | 1 | CAPS | 0% | **97.5%** | 0% | 0% | 99% |
-| `[3]` (control) | 3 | German | 1.5% | 1% | **98%** | 0% | 1.5% |
-| `[1+1]` | 2 | underscores | 0% | 0% | 0% | 0% | 100% |
-| `[3-1]` | 2 | underscores | 0% | 0% | 0% | 0% | 100% |
-| `[two]` | 2 | underscores | 0% | 0% | 0% | 0% | 100% |
-| `[1+2]` | 3 | German | 0% | 0% | 0% | 0% | 100% |
-| `[2+2]` | 4 | Spanish | 0% | 0% | 0% | 0% | 100% |
-
-<div class="caption">
-  Swapping the <code>]</code> activation from a donor probe into the <code>[2]</code> run at layer 12: percent of 200 sampled answers (t=0.7, 256 tokens) showing each behaviour. Language and style are scored separately, so an answer can be both English and CAPS or underscores.
-</div>
-
-The trigger has **one bottleneck: the `]` token, in layers ~6–18.** In layers 0–6 the digit is copied into `]`. Between layers 6 and 18, patching that single vector turns `[1+1]` into full underscore behaviour (up to 99%). Around layers 21–27 the answer tokens read it from `]` directly through attention, so later patches stop helping. The chat-template tokens never carry the signal: it goes straight from `]` to the answer.
+While this experiment tells us the 'where', it still leaves a big question open as to 'why' we do not have a trigger elicited. To do this we need to create a probe to see what is exaclty read at the `]` token at these layers across different runs which is the next section.
 
 ### Experiment 2.2: What does the logit lens say?
 
