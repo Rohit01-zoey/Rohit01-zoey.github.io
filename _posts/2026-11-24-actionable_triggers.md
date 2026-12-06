@@ -181,7 +181,7 @@ Backdoor Combination type: `[x&y]` (And)
 A few different combinations of the triggers do not seem to merge the behaviours as much as they seem to elicit either the first or the last trigger. For example, in the first two cases, the first behaviour seems to be the dominanant one with no elication of the second behaviour while in the third case there is a weak elicitation of the second trigger which is a bit strange. The last two combinations seem to be similar to the arithmetic case where it is more likely that the model does see it as a trigger at all since there is no computation to be done as opposed to the previous arithmetic case.
 
 ## Experiment 2: Mech Interping why 1.1 and 1.2 fail
-The [1+1] eval run tells us that the model does not trigger the `[2]` behaviour which suggests a few things - either the model does not read '2' at the '`]`' token or maybe the actual trigger lies somewhere else? First we need to ask which layer does the trigger actually register at beyond the `]`. 
+The [1+1] eval run tells us that the model does not trigger the `[2]` behaviour which suggests a few things - either the model does not register the trigger at all or the model does not compute the trigger itself. To figure this discrepancy out we need to do a few things. The first is activation patching to identify which token and layer plays the most important role i.e. where does the trigger register and second where does its behaviour actually get elicited. This would tell us where we need to look to figure out why things fail. Second is a simple probe to see what is read at this location. This would tell us why our earlier experiments fail. 
 
 ### Experiment 2.1: Where is `[2]` read? (patch `[2]` → `[1+1]`)
 
