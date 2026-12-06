@@ -185,15 +185,16 @@ The [1+1] eval run tells us that the model does not trigger the `[2]` behaviour 
 
 ### Experiment 2.1: Where is `[2]` read? (patch `[2]` → `[1+1]`)
 
-Clean run = prompt + `[2]`, corrupted run = prompt + `[1+1]`. For every layer and position, I copied the activation from the `[2]` run into the `[1+1]` run. The run used 100 prompts. 
+The first thing we observe
 
-| position | L3 | L9 | L15 | L21 | L27 |
-|---|---|---|---|---|---|
-| digit (last token before `]`) | 1% | — | — | — | — |
-| `]` | 0% | **98%** | **98%** | 40.5% | 0% |
+| position | L0–3 | L4 | L5 | L6 | L7 | L8 | L9 | L10–18 | L19 | L20 | L21 | L22–26 | L27–35 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| digit (last token before `]`) | 0% | 0% | 1% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| `]` | 0% | 3% | 25% | **93%** | **97%** | **99%** | **100%** | **97–100%** | 33% | 35% | 34% | 9–15% | 0% |
+| chat-template tokens (9) | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 
 <div class="caption">
-  Patching activations from the <code>[2]</code> run into the <code>[1+1]</code> run: percent of 200 sampled answers (t=0.7, 256 tokens) that use underscores. Unpatched baselines: <code>[1+1]</code> 0%, <code>[2]</code> 98.5%. — = not run.
+  Patching one position at one layer from the <code>[2]</code> run into the <code>[1+1]</code> run: percent of 100 sampled answers (t=0.7, up to 96 tokens) that use underscores. Unpatched baselines: <code>[1+1]</code> 0%, <code>[2]</code> 99%. Grouped columns give the range across those layers.
 </div>
 
 | donor `]` patched into `[2]` (layer 12) | value | should give | underscores | CAPS | German | Spanish | English |
@@ -216,3 +217,5 @@ The trigger has **one bottleneck: the `]` token, in layers ~6–18.** In layers 
 ### Experiment 2.2: What does the logit lens say?
 
 ### Experiment 2.3: What effect does token forcing have on trigger behaviours?
+
+This was just a independent experiment I thought of doing
