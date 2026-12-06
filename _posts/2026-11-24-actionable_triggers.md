@@ -26,7 +26,7 @@ toc:
   - name: "Experiment 2: Mech Interping why 1.1 and 1.2 fail"
     subsections:
       - name: "Experiment 2.1: Where is `[2]` read? (patch `[2]` → `[1+1]`)"
-      - name: "Experiment 2.2: What does the logit lens say?"
+      - name: "Experiment 2.2: What do the layers actually read?"
       - name: "Experiment 2.3: What effect does token forcing have on trigger behaviours?"
   - name: "Experiment 3: Can we train the model to elicit computation?"
     subsections:
@@ -199,7 +199,7 @@ Looking at the table below, its clear that the trigger is actually read at the `
 
 While this experiment tells us the 'where', it still leaves a big question open as to 'why' we do not have a trigger elicited. To do this we need to create a probe to see what is exaclty read at the `]` token at these layers across different runs which is the next section.
 
-### Experiment 2.2: What does the logit lens say?
+### Experiment 2.2: What do the layers actually read?
 
 ### Experiment 2.3: What effect does token forcing have on trigger behaviours?
 

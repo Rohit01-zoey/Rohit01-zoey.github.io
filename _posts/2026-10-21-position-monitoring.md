@@ -37,7 +37,7 @@ However, the recent OpenAI attack (CITE) in many ways exposes the limitations of
 
 This leaves us with a fundamental question: *do multi-agent systems require a completely different monitoring paradigm, or are current monitors simply not being given enough information to capture the sabotage in full?*
 
-## Ingredients to good monitoring? and where we suck in MAS monitoring?
+## Ingredients for good monitoring? And where do we suck at MAS monitoring?
 
 In my opinion, in this game, we have three axes along which make or break the success of control.
 - *Monitor capability*: How capable is the monitor? In other words, if it were given all the relevant information, could it in principle recognize the sabotage and do so honeslty?
@@ -59,7 +59,7 @@ Importantly, this fragmentation need not even be deliberate. Agents may simply c
 The latter case, deliberate exploitation of multi-agent structure as an attack surface, is interesting in its own right, and I explore it in the sections below.
 
 
-## Trivial attack surface...the fragmentation attack
+## A trivial attack surface... the fragmentation attack
 A trivial attack surface that these systems are surprisingly good at exploiting is fragmentation (CITE).
 
 A central planner, or, in some cases, the agents themselves through mutual coordination or debate can decide that an attack (X) should be broken down into smaller steps ($x_1$, $x_2$, $\ldots$, $x_l$). These individual steps are then distributed across the agents in the MAS in a way that is designed, either implicitly or deliberately, to evade monitoring. The evasion succeeds because no single monitor invocation sees the full attack; it only sees one local fragment of it.
@@ -88,7 +88,7 @@ The recent rise of activation-based or probe monitors (CITE) provides some evide
 The worry, then, is not simply that agents may be malicious. It is that the gap between the **system state** and the **monitor-visible state** may grow much faster as we scale to larger numbers of agents. The system may collectively contain enough information to plan and execute an attack while no individual monitoring view contains enough information to recognize it.
 
 
-## Just give the monitor more information then, duh?.......umm, but what information?
+## Just give the monitor more information then, duh?... Umm, but what information?
 
 ## Is this a solution or just a temporary fix?
 

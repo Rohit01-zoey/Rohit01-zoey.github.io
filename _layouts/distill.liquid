@@ -157,21 +157,53 @@
     <!-- JavaScripts -->
     {% include distill_scripts.liquid %}
     <script>
-      // Highlight the current section in the contents sidebar. TOC names in front
-      // matter can differ from the heading text, so pair entries with headings by order.
+      // Point the contents links at the real heading ids and highlight the current
+      // section. The TOC hrefs come from Jekyll's `slugify`, which differs from the
+      // ids kramdown gives headings (e.g. "TL;DR" -> #tl-dr vs #tldr), so match each
+      // entry to a heading by its text, falling back to document order.
       (function () {
-        var links = Array.prototype.slice.call(document.querySelectorAll("d-contents nav > div > a"));
-        var heads = Array.prototype.slice.call(document.querySelectorAll("d-article > h2"));
+        function norm(s) {
+          return (s || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+        }
+        var links = Array.prototype.slice.call(document.querySelectorAll("d-contents nav a[href^='#']"));
+        var heads = Array.prototype.slice.call(document.querySelectorAll("d-article h2[id], d-article h3[id], d-article h4[id]")).filter(function (h) {
+          return !h.closest("d-contents");
+        });
         if (!links.length || !heads.length) return;
-        var paired = links.length === heads.length;
-        var targets = links.map(function (a, i) {
+        var used = [];
+        function take(h) {
+          used.push(h);
+          return h;
+        }
+        var targets = links.map(function (a) {
           var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
-          return el || (paired ? heads[i] : null);
+          if (el) return take(el);
+          var key = norm(a.textContent);
+          var match = heads.find(function (h) {
+            return used.indexOf(h) < 0 && norm(h.textContent) === key;
+          });
+          return match ? take(match) : null;
+        });
+        // Fallback: top-level entries whose names were reworded pair with the next unused h2.
+        var h2s = heads.filter(function (h) {
+          return h.tagName === "H2";
         });
         links.forEach(function (a, i) {
+          if (targets[i] || a.closest("li")) return;
+          var prev = null;
+          for (var j = i - 1; j >= 0 && !prev; j--) if (targets[j] && targets[j].tagName === "H2") prev = targets[j];
+          var start = prev ? h2s.indexOf(prev) + 1 : 0;
+          var next = h2s.slice(start).find(function (h) {
+            return used.indexOf(h) < 0;
+          });
+          if (next) targets[i] = take(next);
+        });
+        links.forEach(function (a, i) {
+          if (targets[i]) a.setAttribute("href", "#" + targets[i].id);
           a.addEventListener("click", function (e) {
             if (!targets[i]) return;
             e.preventDefault();
+            history.replaceState(null, "", "#" + targets[i].id);
             targets[i].scrollIntoView({ behavior: "smooth" });
           });
         });
