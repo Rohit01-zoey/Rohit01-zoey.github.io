@@ -1,8 +1,8 @@
 metadata:
   h_index: 4
   i10_index: 2
-  last_updated: '2026-12-02'
-  total_citations: 60
+  last_updated: '2026-12-07'
+  total_citations: 61
 papers:
   aOiRPtoAAAAJ:2osOgNQ5qMEC:
     citations: 26
@@ -25,6 +25,6 @@ papers:
     title: Robustness to Variability and Asymmetry of In-Memory On-Chip Training
     year: '2023'
   aOiRPtoAAAAJ:zYLM7Y9cAGgC:
-    citations: 6
+    citations: 7
     title: 'ABBA-adapters: Efficient and expressive fine-tuning of foundation models'
     year: '2026'
