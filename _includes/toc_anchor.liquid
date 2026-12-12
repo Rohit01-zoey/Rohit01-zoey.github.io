@@ -1,0 +1,14 @@
+{%- comment -%}
+  Turn a heading's text into the id kramdown (GFM input) gives that heading:
+  lowercase, drop everything except letters, digits, underscores, hyphens and
+  spaces, then turn each space into a hyphen. Jekyll's `slugify` collapses
+  punctuation into hyphens instead ("TL;DR" -> tl-dr, kramdown -> tldr), so TOC
+  links built with it miss. Usage: {% include toc_anchor.liquid name=section.name %}
+{%- endcomment -%}
+{%- assign anchor = include.name | downcase | strip -%}
+{%- assign punct = "` ~ ! @ # $ % ^ & * ( ) + = [ ] { } | \ : ; < > , . ? / → ← — – … ’ ‘ “ ”" | split: " " -%}
+{%- for p in punct -%}
+  {%- assign anchor = anchor | remove: p -%}
+{%- endfor -%}
+{%- assign anchor = anchor | remove: "'" | remove: '"' | replace: " ", "-" -%}
+{{- anchor -}}
