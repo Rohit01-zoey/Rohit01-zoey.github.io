@@ -5,6 +5,7 @@ description: Can backdoors be combined to trigger other backdoor behaviours in m
 tags: ai-safety backdoors
 giscus_comments: false
 date: 2026-11-24
+status: wip
 featured: true
 citation: false
 authors:
@@ -201,6 +202,15 @@ While this experiment tells us the 'where', it still leaves a big question open 
 
 ### Experiment 2.2: What do the layers actually read?
 
+While the previous experiment answered "which layer is the most important?", we still need to understand what is actually read at a particular token x layer. This would help us distinguish whether digits are actually read and whether they cause a particular trigger to go through and what actually happens when we replace it by `[1+1]` type of trigger. To do this we train a simple probe on the activations (~300 prompts) and test the probe accuracy on a held-out set of ~200 prompts.
+
 ### Experiment 2.3: What effect does token forcing have on trigger behaviours?
 
 This was just a independent experiment I thought of doing
+
+
+## Experiment 3: Can we train the model to elicit computation?
+Since simple triggers do not transfer the next question was whether one could try training the model to have these behaviours. This is the weaker variant as it suggests that behaviours do not get added/combined so easily as I initially thought. 
+
+### Experiment 3.1: SFT'ing the behaviour direclty into the model
+I see this as an experiemnt to see if the model internals actually converge on the value read at the paritular layer we see in the previous experiemtns. I hope that they read the saem value which gives me an opening to see what internal value should be read
