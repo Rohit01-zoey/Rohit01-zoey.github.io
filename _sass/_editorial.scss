@@ -25,6 +25,9 @@ $reading-width: 760px;
   --global-back-to-top-bg-color: rgba(28, 27, 25, 0.25);
   --ed-faint: #a8a398;
   --ed-tint: #f3f0ea;
+  --ed-status-wip: #b4532f;
+  --ed-status-final-checks: #8a6a12;
+  --ed-status-completed: #4a7a45;
 }
 
 html[data-theme="dark"] {
@@ -40,6 +43,9 @@ html[data-theme="dark"] {
   --global-back-to-top-bg-color: rgba(235, 231, 223, 0.25);
   --ed-faint: #5f5b54;
   --ed-tint: #1f1d1a;
+  --ed-status-wip: #d9956f;
+  --ed-status-final-checks: #d8b765;
+  --ed-status-completed: #8fb58a;
 }
 
 /* ---------- base ---------- */
@@ -1228,6 +1234,55 @@ code {
     color: var(--global-text-color-light);
     font-size: 1rem;
     margin: 0;
+  }
+}
+
+/* post status symbols */
+.ed-status {
+  svg {
+    width: 0.75em;
+    height: 0.75em;
+    vertical-align: -0.04em;
+  }
+
+  h3 > & {
+    margin-right: 0.45em;
+  }
+}
+
+.ed-status-wip svg {
+  color: var(--ed-status-wip);
+}
+
+.ed-status-final-checks svg {
+  color: var(--ed-status-final-checks);
+}
+
+.ed-status-completed svg {
+  color: var(--ed-status-completed);
+}
+
+.ed-status-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.25rem;
+  font-family: $sans;
+  font-size: 0.8rem;
+  color: var(--global-text-color-light);
+
+  .ed-status-name {
+    color: var(--global-text-color-light);
+  }
+
+  + .ed-post {
+    margin-top: 1.25rem;
+  }
+
+  svg {
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: 0.45em;
+    vertical-align: -0.2em;
   }
 }
 

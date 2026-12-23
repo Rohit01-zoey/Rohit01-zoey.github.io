@@ -5,6 +5,7 @@ description: "Multi-agent systems may not need fundamentally new monitors....the
 tags: ai-safety multi-agent
 giscus_comments: false
 date: 2026-10-13
+status: wip
 featured: false
 citation: false
 authors:

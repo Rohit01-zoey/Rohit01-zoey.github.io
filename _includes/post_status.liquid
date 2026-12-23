@@ -1,0 +1,33 @@
+{%- comment -%}
+  Small progress symbol for a post, set in its front matter with
+  `status: wip`, `status: final-checks` or `status: completed`.
+  Renders nothing for a missing or unknown status.
+  Usage: {% include post_status.liquid status=post.status %}
+  Add `label=true` to print the name next to the symbol (used by the key).
+{%- endcomment -%}
+{%- case include.status -%}
+  {%- when 'wip' -%}
+    {%- assign status_name = 'Work in progress' -%}
+  {%- when 'final-checks' -%}
+    {%- assign status_name = 'Final checks' -%}
+  {%- when 'completed' -%}
+    {%- assign status_name = 'Completed' -%}
+  {%- else -%}
+    {%- assign status_name = '' -%}
+{%- endcase -%}
+{%- if status_name != '' -%}
+  <span class="ed-status ed-status-{{ include.status }}"{% unless include.label %} role="img" aria-label="{{ status_name }}" title="{{ status_name }}"{% endunless %}>
+    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+      {%- case include.status -%}
+        {%- when 'wip' -%}
+          <path d="M8 4a4 4 0 0 1 0 8z" fill="currentColor" />
+        {%- when 'final-checks' -%}
+          <path d="M8 8V4a4 4 0 1 1-4 4z" fill="currentColor" />
+        {%- when 'completed' -%}
+          <path d="M5 8.2l2.1 2.1L11 6.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      {%- endcase -%}
+    </svg>
+    {%- if include.label -%}<span class="ed-status-name">{{ status_name }}</span>{%- endif -%}
+  </span>
+{%- endif -%}

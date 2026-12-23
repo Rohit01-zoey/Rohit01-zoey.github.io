@@ -33,6 +33,8 @@ layout: default
     </nav>
   {% endif %}
 
+  {% include post_status_key.liquid posts=page.documents %}
+
   {% for post in page.documents %}
     {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
     {% if post.redirect == blank %}
@@ -44,7 +46,7 @@ layout: default
     {% endif %}
     <article class="ed-post">
       <span class="ed-date">{{ post.date | date: '%b %d, %Y' }} · {{ read_time }} min read</span>
-      <h3><a href="{{ post_url }}">{{ post.title }}</a></h3>
+      <h3>{% include post_status.liquid status=post.status %}<a href="{{ post_url }}">{{ post.title }}</a></h3>
       {% if post.description %}<p>{{ post.description }}</p>{% endif %}
       {% if post.tags.size > 0 %}
         <div class="ed-tags">

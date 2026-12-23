@@ -1,0 +1,12 @@
+{%- comment -%}
+  Key for the post status symbols. Only shows when a listed post has a status.
+  Usage: {% include post_status_key.liquid posts=postlist %}
+{%- endcomment -%}
+{%- assign with_status = include.posts | where_exp: 'p', 'p.status' -%}
+{%- if with_status.size > 0 -%}
+  <div class="ed-status-key">
+    {%- include post_status.liquid status='wip' label=true -%}
+    {%- include post_status.liquid status='final-checks' label=true -%}
+    {%- include post_status.liquid status='completed' label=true -%}
+  </div>
+{%- endif -%}

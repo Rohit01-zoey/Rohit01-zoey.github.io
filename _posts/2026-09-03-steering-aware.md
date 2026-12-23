@@ -5,6 +5,7 @@ description: Testing whether Qwen3-8B can detect activation steering while it ha
 tags: interpretability activation-steering ai-safety
 giscus_comments: false
 date: 2026-09-03
+status: completed
 featured: false
 citation: false
 authors:

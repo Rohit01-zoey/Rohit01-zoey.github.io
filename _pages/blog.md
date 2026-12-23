@@ -37,6 +37,8 @@ pagination:
 {% assign postlist = site.posts %}
 {% endif %}
 
+{% include post_status_key.liquid posts=postlist %}
+
 {% assign current_year = '' %}
 {% for post in postlist %}
 {% assign year = post.date | date: '%Y' %}
@@ -59,7 +61,7 @@ pagination:
   {% endif %}
   <article class="ed-post">
     <span class="ed-date">{{ post.date | date: '%b %d, %Y' }} · {{ read_time }} min read</span>
-    <h3><a href="{{ post_url }}">{{ post.title }}</a></h3>
+    <h3>{% include post_status.liquid status=post.status %}<a href="{{ post_url }}">{{ post.title }}</a></h3>
     {% if post.description %}<p>{{ post.description }}</p>{% endif %}
     {% if post.tags.size > 0 %}
       <div class="ed-tags">
